@@ -18,3 +18,6 @@ atlas/api.py and tests/test_lab.py. Missing module reproduced, then uv run pytes
 
 ## 1 · Version the fixture contracts
 atlas/contract.py, schema-v1.json and manifest.json. uv run python -m atlas.contract and uv run pytest passed after missing import. Allowlist strips unknown fields. Invalid records return None until intake persists the reason. Next: 2.
+
+## 2 · Collect bounded pages with durable receipts
+collector/, atlas/pages.py, api.py, db.py and sql/001.sql. Missing collect and token reproduced. go test ./... and uv run pytest passed against local PostgreSQL. Synthetic wrappers carry normalized records. A 429 stops the collector so a restart retries the unacknowledged page. Next: 3.
