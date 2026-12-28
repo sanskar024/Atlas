@@ -1,0 +1,10 @@
+{
+  "north": {
+    "count": 4,
+    "sha256": "6c2899d464104fe9263b62701df4b2305ef6e97f832cfe5dc5a18b69227f5492"
+  },
+  "south": {
+    "count": 4,
+    "sha256": "db2bd05a1963afddf065cca2d97281745c5aef7c028551f272a740a76cc8f9aa"
+  }
+}

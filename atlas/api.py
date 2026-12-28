@@ -5,7 +5,9 @@ app = FastAPI(title="Atlas")
 
 @app.get("/smoke")
 def smoke():
-    resources = ["archive", "billing", "team", "production"]
+    from atlas.contract import generate
+
+    resources = [e for e in generate() if e["tenant"] == "north"]
     return {"tenant": "north", "resources": len(resources)}
 
 

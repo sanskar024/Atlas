@@ -1,0 +1,490 @@
+{
+  "$defs": {
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "pattern": "^1\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "tenant": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "aws",
+            "k8s",
+            "tf"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "account": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "region": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Region",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMaximum": 9223372036854775808,
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "observed": {
+          "format": "date-time",
+          "title": "Observed",
+          "type": "string"
+        },
+        "event": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Event",
+          "type": "string"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner"
+        },
+        "kind": {
+          "enum": [
+            "storage",
+            "role",
+            "service",
+            "namespace"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "type": {
+          "const": "change",
+          "title": "Type",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Data",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "tenant",
+        "source",
+        "account",
+        "region",
+        "id",
+        "revision",
+        "observed",
+        "event",
+        "owner",
+        "kind",
+        "type",
+        "data"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "Relationship": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "pattern": "^1\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "tenant": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "aws",
+            "k8s",
+            "tf"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "account": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "region": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Region",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMaximum": 9223372036854775808,
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "observed": {
+          "format": "date-time",
+          "title": "Observed",
+          "type": "string"
+        },
+        "event": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Event",
+          "type": "string"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner"
+        },
+        "kind": {
+          "enum": [
+            "storage",
+            "role",
+            "service",
+            "namespace"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "type": {
+          "const": "relationship",
+          "title": "Type",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "depends_on",
+            "owned_by",
+            "deployed_in"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "expires": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires"
+        }
+      },
+      "required": [
+        "version",
+        "tenant",
+        "source",
+        "account",
+        "region",
+        "id",
+        "revision",
+        "observed",
+        "event",
+        "owner",
+        "kind",
+        "type",
+        "relation",
+        "target"
+      ],
+      "title": "Relationship",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "pattern": "^1\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "tenant": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "aws",
+            "k8s",
+            "tf"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "account": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "region": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Region",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMaximum": 9223372036854775808,
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "observed": {
+          "format": "date-time",
+          "title": "Observed",
+          "type": "string"
+        },
+        "event": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Event",
+          "type": "string"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner"
+        },
+        "kind": {
+          "enum": [
+            "storage",
+            "role",
+            "service",
+            "namespace"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "type": {
+          "const": "snapshot",
+          "title": "Type",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Data",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "tenant",
+        "source",
+        "account",
+        "region",
+        "id",
+        "revision",
+        "observed",
+        "event",
+        "owner",
+        "kind",
+        "type",
+        "data"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "Tombstone": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "pattern": "^1\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "tenant": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "aws",
+            "k8s",
+            "tf"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "account": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "region": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Region",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMaximum": 9223372036854775808,
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "observed": {
+          "format": "date-time",
+          "title": "Observed",
+          "type": "string"
+        },
+        "event": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Event",
+          "type": "string"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner"
+        },
+        "kind": {
+          "enum": [
+            "storage",
+            "role",
+            "service",
+            "namespace"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "type": {
+          "const": "delete",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "tenant",
+        "source",
+        "account",
+        "region",
+        "id",
+        "revision",
+        "observed",
+        "event",
+        "owner",
+        "kind",
+        "type"
+      ],
+      "title": "Tombstone",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "change": "#/$defs/Change",
+      "delete": "#/$defs/Tombstone",
+      "relationship": "#/$defs/Relationship",
+      "snapshot": "#/$defs/Snapshot"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Snapshot"
+    },
+    {
+      "$ref": "#/$defs/Relationship"
+    },
+    {
+      "$ref": "#/$defs/Tombstone"
+    },
+    {
+      "$ref": "#/$defs/Change"
+    }
+  ]
+}
