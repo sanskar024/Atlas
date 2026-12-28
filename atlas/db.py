@@ -40,6 +40,8 @@ def migrate():
             f"grant usage on schema {n} to atlas_client; grant select,insert,update,delete on all tables in schema {n} to atlas_client; revoke all on migrations from atlas_client; grant usage on all sequences in schema {n} to atlas_client"
         )
 
+        c.execute("revoke update,delete on events,inbox from atlas_client")
+
 
 @contextmanager
 def db(t):
@@ -49,12 +51,64 @@ def db(t):
         yield c
 
 
+from atlas.contract import digest
+
+
+def project(c, e, old, seq):
+    pass
+
+
 def accept(c, e):
+    t = e.tenant
+    c.execute("select pg_advisory_xact_lock(hashtext(%s))", (t,))
+    body = e.model_dump(mode="json")
     row = c.execute(
         "insert into inbox(tenant,event,body) values(%s,%s,%s) on conflict do nothing returning seq",
-        (e.tenant, e.event, Jsonb(e.model_dump(mode="json"))),
+        (t, e.event, Jsonb(body)),
     ).fetchone()
-    return "accepted" if row else "duplicate"
+    if not row:
+        same = c.execute("select body from inbox where event=%s", (e.event,)).fetchone()
+        return (
+            "duplicate"
+            if same["body"] == body
+            and c.execute("select 1 from events where event=%s", (e.event,)).fetchone()
+            else "conflict"
+        )
+    src = (
+        e.source if e.type != "relationship" else f"{e.source}/{e.relation}/{e.target}"
+    )
+    key = (e.id, src)
+    old = c.execute(
+        "select body,rev from resources where id=%s and src=%s", key
+    ).fetchone()
+    prior = c.execute(
+        "select body from events where id=%s and src=%s and rev=%s", (*key, e.revision)
+    ).fetchone()
+    if prior:
+        return "duplicate" if dict(prior["body"], event=e.event) == body else "conflict"
+    seq = row["seq"]
+    c.execute(
+        "insert into events values(%s,%s,%s,%s,%s,%s,%s)",
+        (t, e.event, *key, e.revision, seq, Jsonb(body)),
+    )
+    if old and old["rev"] > e.revision:
+        return "late"
+    c.execute(
+        "insert into resources values(%s,%s,%s,%s,%s) on conflict(tenant,id,src) do update set rev=excluded.rev,body=excluded.body",
+        (t, *key, e.revision, Jsonb(body)),
+    )
+    c.execute("insert into outbox values(%s,%s,%s)", (t, seq, e.event))
+    project(c, e, old and old["body"], seq)
+    return "accepted"
+
+
+def verify(c):
+    rebuilt = c.execute(
+        "select distinct on(id,src) body from events order by id,src,rev desc"
+    ).fetchall()
+    return digest(rebuilt) == digest(
+        c.execute("select body from resources order by id,src").fetchall()
+    )
 
 
 if __name__ == "__main__":

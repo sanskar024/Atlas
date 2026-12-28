@@ -1,0 +1,12 @@
+create table batches(tenant text,n bigserial,received timestamptz default now(),primary key(tenant,n));
+create table events(tenant text,event text,id text,src text,rev bigint,seq bigint,body jsonb,primary key(tenant,event),unique(tenant,id,src,rev),foreign key(tenant,event) references inbox);
+create table resources(tenant text,id text,src text,rev bigint,body jsonb,primary key(tenant,id,src));
+create table edges(tenant text,id text,target text,relation text,rev bigint,expires timestamptz,primary key(tenant,id,target,relation));
+create table checkpoints(tenant text,consumer text,seq bigint,primary key(tenant,consumer));
+create table outbox(tenant text,seq bigint,event text,primary key(tenant,seq),foreign key(tenant,event) references events);
+alter table batches enable row level security; create policy scope on batches using (tenant=current_setting('atlas.tenant'));
+alter table events enable row level security; create policy scope on events using (tenant=current_setting('atlas.tenant'));
+alter table resources enable row level security; create policy scope on resources using (tenant=current_setting('atlas.tenant'));
+alter table edges enable row level security; create policy scope on edges using (tenant=current_setting('atlas.tenant'));
+alter table checkpoints enable row level security; create policy scope on checkpoints using (tenant=current_setting('atlas.tenant'));
+alter table outbox enable row level security; create policy scope on outbox using (tenant=current_setting('atlas.tenant'));

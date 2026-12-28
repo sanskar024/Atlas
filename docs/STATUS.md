@@ -21,3 +21,6 @@ atlas/contract.py, schema-v1.json and manifest.json. uv run python -m atlas.cont
 
 ## 2 · Collect bounded pages with durable receipts
 collector/, atlas/pages.py, api.py, db.py and sql/001.sql. Missing collect and token reproduced. go test ./... and uv run pytest passed against local PostgreSQL. Synthetic wrappers carry normalized records. A 429 stops the collector so a restart retries the unacknowledged page. Next: 3.
+
+## 3 · Persist monotonic current state and immutable history
+sql/002.sql, db.py, api.py. Missing verify then uv run pytest passed for late, delete, conflict and digest replay. Tenant advisory locks serialize writes. IDs must be unique per tenant and source across regions. Migration 002 assumes an empty phase 2 inbox. Next: 4.

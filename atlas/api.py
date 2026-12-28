@@ -30,6 +30,7 @@ slots = threading.BoundedSemaphore(2)
 
 def ingest(t, items):
     with db(t) as c:
+        c.execute("insert into batches(tenant) values(%s)", (t,))
         receipts = []
         for raw in items:
             e = parse(raw)
@@ -77,3 +78,29 @@ def smoke():
 
 if __name__ == "__main__":
     print(smoke())
+
+
+@app.get("/v1/resources")
+def resources(cursor: str = "", limit: int = 50, user=Depends(auth)):
+    with db(user[0]) as c:
+        rows = c.execute(
+            "select body from resources where src in ('aws','k8s') and body->>'type'<>'delete' and (id||'/'||src)>%s order by id||'/'||src limit %s",
+            (cursor, min(100, max(1, limit)) + 1),
+        ).fetchall()
+        more = len(rows) > min(100, max(1, limit))
+        items = [r["body"] for r in (rows[:-1] if more else rows)]
+        return {
+            "items": items,
+            "cursor": items[-1]["id"] + "/" + items[-1]["source"] if more else None,
+        }
+
+
+@app.get("/v1/resources/{id}/history")
+def history(id: str, user=Depends(auth)):
+    with db(user[0]) as c:
+        return [
+            r["body"]
+            for r in c.execute(
+                "select body from events where id=%s order by seq", (id,)
+            )
+        ]
