@@ -54,8 +54,7 @@ def db(t):
 from atlas.contract import digest
 
 
-def project(c, e, old, seq):
-    pass
+from atlas.graph import project
 
 
 def accept(c, e):

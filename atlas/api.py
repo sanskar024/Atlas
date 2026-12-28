@@ -104,3 +104,11 @@ def history(id: str, user=Depends(auth)):
                 "select body from events where id=%s order by seq", (id,)
             )
         ]
+
+
+@app.get("/v1/resources/{id}/dependencies")
+def dependencies(id: str, depth: int = 3, user=Depends(auth)):
+    from atlas.graph import graph
+
+    with db(user[0]) as c:
+        return graph(c, id, depth)

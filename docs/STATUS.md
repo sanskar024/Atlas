@@ -24,3 +24,6 @@ collector/, atlas/pages.py, api.py, db.py and sql/001.sql. Missing collect and t
 
 ## 3 · Persist monotonic current state and immutable history
 sql/002.sql, db.py, api.py. Missing verify then uv run pytest passed for late, delete, conflict and digest replay. Tenant advisory locks serialize writes. IDs must be unique per tenant and source across regions. Migration 002 assumes an empty phase 2 inbox. Next: 4.
+
+## 4 · Traverse tenant-scoped dependency evidence
+atlas/graph.py and sql/003.sql. Missing DB variable corrected, then missing edges reproduced. uv run pytest passed. Synchronous SQL projection has zero queue lag. Optional Neo4j export untested and requires an isolated disposable database. Next: 5.
