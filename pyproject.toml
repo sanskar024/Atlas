@@ -3,6 +3,11 @@ name="atlas-lab"
 version="0.1.0"
 requires-python=">=3.11,<3.13"
 dependencies=["fastapi","uvicorn","psycopg[binary]","jsonschema"]
+
+[project.optional-dependencies]
+stream = [
+    "confluent-kafka>=2.16.2",
+]
 [dependency-groups]
 dev=["pytest","httpx","ruff"]
 [tool.pytest.ini_options]

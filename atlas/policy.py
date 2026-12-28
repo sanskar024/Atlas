@@ -97,5 +97,28 @@ def evaluate(c, t, id, only=None):
 
 
 def update(c, e, old):
-    for r in c.execute("select distinct id from resources"):
-        evaluate(c, e.tenant, r["id"])
+    a = (old or {}).get("data", {})
+    b = getattr(e, "data", {})
+    diff = {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
+    if old and e.owner != old["owner"]:
+        diff.add("owner")
+    full = (
+        not old
+        or e.type in ("delete", "relationship")
+        or old["type"] == "delete"
+        or diff & {"critical", "classification"}
+        or old["kind"] != e.kind
+    )
+    if full or diff & {"owner", "limits", "retention", "encrypted"}:
+        evaluate(c, e.tenant, e.id, None if full else diff)
+    for target in {
+        a.get("depends_on"),
+        b.get("depends_on"),
+        getattr(e, "target", None),
+        old and old["owner"],
+        e.owner,
+        a.get("deployed_in"),
+        b.get("deployed_in"),
+    }:
+        if target and (full or diff & {"depends_on", "deployed_in", "owner"}):
+            evaluate(c, e.tenant, target)

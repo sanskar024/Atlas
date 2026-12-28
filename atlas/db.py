@@ -100,7 +100,7 @@ def accept(c, e):
     project(c, e, old and old["body"], seq)
     from atlas.policy import update
 
-    update(c, e, old)
+    update(c, e, old and old["body"])
     return "accepted"
 
 

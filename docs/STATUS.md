@@ -30,3 +30,6 @@ atlas/graph.py and sql/003.sql. Missing DB variable corrected, then missing edge
 
 ## 5 · Detect policy violations and drift with OPA
 policy.rego, atlas/policy.py and sql/004.sql. Missing findings endpoint then uv run pytest passed with OPA 1.4.2. Stable fingerprints preserve first seen across replay. Only direct services are listed. Next: 6.
+
+## 6 · Reevaluate changed fields and replay the outbox
+policy.py, projection.py and sql/005.sql. Fixed passing SQL row instead of body. uv run pytest passed for seeded parity, minor version, simulated outage and restart. Kafka and ClickHouse services untested. Next: 7.

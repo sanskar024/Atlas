@@ -120,3 +120,15 @@ def findings(user=Depends(auth)):
         return c.execute(
             "select * from findings order by score desc,id,rule"
         ).fetchall()
+
+
+@app.get("/v1/projections")
+def projections(user=Depends(auth)):
+    from atlas.projection import lag
+
+    with db(user[0]) as c:
+        return {
+            name: dict(pending=n, stale=n > 0)
+            for name in ("kafka", "clickhouse")
+            for n in [lag(c, name)]
+        }
