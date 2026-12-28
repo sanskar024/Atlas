@@ -33,3 +33,6 @@ policy.rego, atlas/policy.py and sql/004.sql. Missing findings endpoint then uv 
 
 ## 6 · Reevaluate changed fields and replay the outbox
 policy.py, projection.py and sql/005.sql. Fixed passing SQL row instead of body. uv run pytest passed for seeded parity, minor version, simulated outage and restart. Kafka and ClickHouse services untested. Next: 7.
+
+## 7 · Bind reviews to expiring sandbox changes
+sandbox.py and sql/006.sql. Missing step then uv run pytest passed for stale updates, separate transactions across apply and verify, failed verification and rollback. Only encryption is allowlisted. A rollback-only savepoint exercises real ingestion without changing the source. Next: 8.

@@ -132,3 +132,21 @@ def projections(user=Depends(auth)):
             for name in ("kafka", "clickhouse")
             for n in [lag(c, name)]
         }
+
+
+@app.post("/v1/plans/{key}/{action}")
+def transition(key: str, action: str, proof: str = "", user=Depends(auth)):
+    from atlas.sandbox import step
+
+    with db(user[0]) as c:
+        return step(c, *user, action, key, proof)
+
+
+@app.get("/v1/plans")
+def plans(user=Depends(auth)):
+    from atlas.sandbox import preview
+
+    with db(user[0]) as c:
+        return [
+            preview(p) for p in c.execute("select * from plans order by expires desc")
+        ]
