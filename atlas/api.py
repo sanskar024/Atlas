@@ -112,3 +112,11 @@ def dependencies(id: str, depth: int = 3, user=Depends(auth)):
 
     with db(user[0]) as c:
         return graph(c, id, depth)
+
+
+@app.get("/v1/findings")
+def findings(user=Depends(auth)):
+    with db(user[0]) as c:
+        return c.execute(
+            "select * from findings order by score desc,id,rule"
+        ).fetchall()

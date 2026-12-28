@@ -27,3 +27,6 @@ sql/002.sql, db.py, api.py. Missing verify then uv run pytest passed for late, d
 
 ## 4 · Traverse tenant-scoped dependency evidence
 atlas/graph.py and sql/003.sql. Missing DB variable corrected, then missing edges reproduced. uv run pytest passed. Synchronous SQL projection has zero queue lag. Optional Neo4j export untested and requires an isolated disposable database. Next: 5.
+
+## 5 · Detect policy violations and drift with OPA
+policy.rego, atlas/policy.py and sql/004.sql. Missing findings endpoint then uv run pytest passed with OPA 1.4.2. Stable fingerprints preserve first seen across replay. Only direct services are listed. Next: 6.

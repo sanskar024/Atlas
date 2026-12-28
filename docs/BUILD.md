@@ -5,3 +5,5 @@ Go reads bounded local exports. FastAPI validates untrusted records and authenti
 
 ## Decision 001
 Keep events and the current view in one PostgreSQL transaction. This costs write throughput but a crash cannot leave a resource ahead of its history. Graph and trend stores can be rebuilt.
+## Ranking
+Encryption 5, retention under 30 days 4, workload limits 3, missing owner 2. Add 2 for private data and 1 for critical workloads. Compare governed keys only. Missing measurements stay unknown. Explicitly null owner means untagged.

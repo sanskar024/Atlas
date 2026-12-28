@@ -98,6 +98,9 @@ def accept(c, e):
     )
     c.execute("insert into outbox values(%s,%s,%s)", (t, seq, e.event))
     project(c, e, old and old["body"], seq)
+    from atlas.policy import update
+
+    update(c, e, old)
     return "accepted"
 
 
