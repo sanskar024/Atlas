@@ -1,0 +1,12 @@
+.local/
+.venv/
+__pycache__/
+.*_cache/
+.env*
+node_modules/
+dist/
+test-results/
+*.log
+*.db
+fixtures/
+release/

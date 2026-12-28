@@ -1,0 +1,9 @@
+[project]
+name="atlas-lab"
+version="0.1.0"
+requires-python=">=3.11,<3.13"
+dependencies=["fastapi","uvicorn","psycopg[binary]","jsonschema"]
+[dependency-groups]
+dev=["pytest","httpx","ruff"]
+[tool.pytest.ini_options]
+pythonpath=["."]
