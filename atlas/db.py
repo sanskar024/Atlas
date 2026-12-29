@@ -14,7 +14,8 @@ from atlas.graph import project
 
 def schema():
     name = os.getenv("ATLAS_SCHEMA", "atlas_demo")
-    assert re.fullmatch("atlas_[a-z0-9]+", name)
+    if not re.fullmatch("atlas_[a-z0-9]+", name):
+        raise ValueError("Invalid lab schema")
     return name
 
 
@@ -73,7 +74,10 @@ def accept(c, e):
         return (
             "duplicate"
             if same["body"] == body
-            and c.execute("select 1 from events where event=%s", (e.event,)).fetchone()
+            and c.execute(
+                "select 1 from events where event=%s union all select 1 from aliases where event=%s",
+                (e.event, e.event),
+            ).fetchone()
             else "conflict"
         )
     src = (
@@ -87,7 +91,10 @@ def accept(c, e):
         "select body from events where id=%s and src=%s and rev=%s", (*key, e.revision)
     ).fetchone()
     if prior:
-        return "duplicate" if dict(prior["body"], event=e.event) == body else "conflict"
+        if dict(prior["body"], event=e.event) != body:
+            return "conflict"
+        c.execute("insert into aliases values(%s,%s)", (t, e.event))
+        return "duplicate"
     seq = row["seq"]
     c.execute(
         "insert into events values(%s,%s,%s,%s,%s,%s,%s)",

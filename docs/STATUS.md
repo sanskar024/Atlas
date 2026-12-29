@@ -45,3 +45,6 @@ console.tsx, sql/007.sql, telemetry.py and console.spec.ts. Reproduced missing a
 
 ## 10 · Benchmark tiny inventory and exercise failure recovery
 atlas/bench.py, tests/test_10.py and docs/tiny.{md,json}. Missing benchmark import then uv run --extra workflows pytest passed 16 tests. uv run python -m atlas.bench twice. First run with competing compiler load and sampled RSS archived as concurrent.json. Second set used cumulative Windows peak working set. Six runs had zero receipt errors and matching digests. The opt-in scale preset was not run. Next 11.
+
+## 11 · Rehearse and package the Atlas release candidate
+tools/lab.ps1, atlas/rehearse.py, atlas/package.py, CI, docs and sql/008.sql. Missing rehearsal reproduced. Fixed three failing cases involving event aliases, explicit edges and field types. In a disposable checkout ran lab.ps1 up, check and down twice on separate ports. Each passed 19 tests plus real Go HTTP collection and Chrome. Expanded suite then passed 21 tests with uv run --no-sync pytest. Ruff, Go vet, Go tests, npm production audit, uv pip check and OPA check passed. Windows Zig race build failed during ThreadSanitizer allocation. Linux race gate configured. See AUDIT.md for remaining limits. Separate local packaging keeps binary assets out of public Git history.

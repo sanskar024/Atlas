@@ -64,6 +64,24 @@ def parse(raw):
         item = adapter.validate_python(raw)
         if hasattr(item, "data"):
             item.data = {k: v for k, v in item.data.items() if k in fields}
+            for key, v in item.data.items():
+                if v is None:
+                    continue
+                if key in ("critical", "encrypted", "limits") and type(v) is not bool:
+                    return None
+                if key == "retention" and type(v) is not int:
+                    return None
+                if key == "classification" and v not in (
+                    "private",
+                    "public",
+                    "internal",
+                ):
+                    return None
+                if key in ("depends_on", "deployed_in") and not TypeAdapter(
+                    Name
+                ).validate_python(v):
+                    return None
+            item.data.pop("computed", None)
         return item
     except (ValueError, TypeError):
         return None

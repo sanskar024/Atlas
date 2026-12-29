@@ -4,7 +4,7 @@ def project(c, e, old, seq):
     if e.type == "relationship":
         links = [(e.relation, e.target, e.expires)]
     else:
-        c.execute("delete from edges where id=%s", (e.id,))
+        c.execute("delete from edges where id=%s and origin='snapshot'", (e.id,))
         data = getattr(e, "data", {})
         links = (
             []
@@ -15,8 +15,16 @@ def project(c, e, old, seq):
     for rel, target, expiry in links:
         if isinstance(target, str) and target != e.id:
             c.execute(
-                "insert into edges values(%s,%s,%s,%s,%s,%s) on conflict(tenant,id,target,relation) do update set rev=excluded.rev,expires=excluded.expires",
-                (e.tenant, e.id, target, rel, e.revision, expiry),
+                "insert into edges values(%s,%s,%s,%s,%s,%s,%s) on conflict(tenant,id,target,relation,origin) do update set rev=excluded.rev,expires=excluded.expires",
+                (
+                    e.tenant,
+                    e.id,
+                    target,
+                    rel,
+                    e.revision,
+                    expiry,
+                    e.source if e.type == "relationship" else "snapshot",
+                ),
             )
 
 

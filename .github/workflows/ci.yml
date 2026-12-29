@@ -1,0 +1,68 @@
+name: Atlas checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: Run the million-edge preset
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.scale && 350 || 20 }}
+    services:
+      postgres:
+        image: postgres:17.5-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:55438:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      ATLAS_DB: postgresql://postgres@127.0.0.1:55438/postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.13.1'
+      - uses: astral-sh/setup-uv@e92bafb6253dcd438e0484186d7669ea7a8ca1cc
+        with:
+          version: '0.13.9'
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked --all-extras
+          uv pip check
+          npm ci
+          npm audit --omit=dev --audit-level=high
+          go mod verify
+          uv run --no-sync python -m atlas.opa
+          echo "$PWD/.local" >> "$GITHUB_PATH"
+      - name: Static checks and tests
+        run: |
+          uv run --no-sync ruff format --check atlas tests
+          uv run --no-sync ruff check atlas tests
+          test -z "$(gofmt -l collector)"
+          go vet ./...
+          go test -race ./...
+          go build -o .local/collector ./collector
+          opa check policy.rego
+          uv run --no-sync pytest -q
+          npx prettier --check console.tsx console.css console.spec.ts
+          npm run build
+      - name: Exercise the browser and collector
+        run: |
+          uv run --no-sync python -m atlas.browser
+          uv run --no-sync python -m atlas.rehearse
+      - name: Heavy profile
+        if: ${{ inputs.scale }}
+        run: uv run --no-sync python -m atlas.bench --scale

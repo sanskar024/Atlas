@@ -86,7 +86,7 @@ func collect(dir, url, key string, total int) error {
 			return invalid
 		}
 		for _, r := range receipts {
-			if r != "accepted" && r != "duplicate" {
+			if r != "accepted" && r != "duplicate" && r != "late" {
 				return invalid
 			}
 		}
@@ -103,8 +103,15 @@ func main() {
 	if len(os.Args) != 3 {
 		panic("collector DIR PAGE_COUNT")
 	}
+	port := os.Getenv("ATLAS_PORT")
+	if port == "" {
+		port = "8000"
+	}
+	if v, err := strconv.Atoi(port); err != nil || v < 1 || v > 65535 {
+		panic("invalid port")
+	}
 	n, e := strconv.Atoi(os.Args[2])
-	if e != nil || n < 1 || n > 10000 || collect(os.Args[1], "http://127.0.0.1:8000", os.Getenv("ATLAS_TOKEN"), n) != nil {
+	if e != nil || n < 1 || n > 10000 || collect(os.Args[1], "http://127.0.0.1:"+port, os.Getenv("ATLAS_TOKEN"), n) != nil {
 		fmt.Fprintln(os.Stderr, "collection interrupted, retry to resume")
 		os.Exit(1)
 	}
