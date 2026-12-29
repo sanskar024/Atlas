@@ -42,3 +42,6 @@ atlas/worker.py, temporal.py and api.py. Missing worker reproduced. uv run --ext
 
 ## 9 · Ship the role-aware inventory console
 console.tsx, sql/007.sql, telemetry.py and console.spec.ts. Reproduced missing ack route. uv run ruff check atlas tests, uv run --extra workflows pytest, npm run build and uv run python -m atlas.browser passed with Chrome. Verified cross-tenant denial, review handoff, rollback and 390px width. In-memory telemetry stays local. Console loads up to 1000 resources. Next 10.
+
+## 10 · Benchmark tiny inventory and exercise failure recovery
+atlas/bench.py, tests/test_10.py and docs/tiny.{md,json}. Missing benchmark import then uv run --extra workflows pytest passed 16 tests. uv run python -m atlas.bench twice. First run with competing compiler load and sampled RSS archived as concurrent.json. Second set used cumulative Windows peak working set. Six runs had zero receipt errors and matching digests. The opt-in scale preset was not run. Next 11.

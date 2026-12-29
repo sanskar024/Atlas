@@ -1,0 +1,364 @@
+{
+  "machine": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD / 12 logical CPUs / 7.3 GiB RAM / Windows-10 build 10.0.26300",
+  "revision": "f7a3cf0",
+  "dirty": true,
+  "seed": 42,
+  "resources": 40,
+  "edges": 120,
+  "concurrency": 1,
+  "warmup": 4,
+  "batch_size": 10,
+  "runs": [
+    {
+      "seconds": 5.9452,
+      "accepted": 120,
+      "events_sec": 20.18,
+      "errors": 0,
+      "timeouts": 0,
+      "correct": true,
+      "actual": {
+        "nodes": 40,
+        "edges": 120,
+        "alerts": 21
+      },
+      "peak_mib": 57.5,
+      "percentiles": {
+        "ingest_ms": [
+          79.554,
+          186.469,
+          186.469
+        ],
+        "projection_ms": [
+          66.235,
+          1361.173,
+          1361.173
+        ],
+        "total_ms": [
+          159.807,
+          1542.265,
+          1542.265
+        ]
+      },
+      "batches": [
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 67.9813,
+          "projection_ms": 775.2693,
+          "total_ms": 843.2506
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 162.5841,
+          "projection_ms": 706.4476,
+          "total_ms": 869.0317
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 79.391,
+          "projection_ms": 1344.5898,
+          "total_ms": 1423.9808
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 181.0912,
+          "projection_ms": 1361.1734,
+          "total_ms": 1542.2646
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 79.5536,
+          "projection_ms": 66.2354,
+          "total_ms": 145.789
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 83.617,
+          "projection_ms": 66.4746,
+          "total_ms": 150.0916
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 77.8274,
+          "projection_ms": 81.9797,
+          "total_ms": 159.8071
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 186.4686,
+          "projection_ms": 53.2417,
+          "total_ms": 239.7103
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 95.575,
+          "projection_ms": 56.4124,
+          "total_ms": 151.9874
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 158.5271,
+          "projection_ms": 43.9738,
+          "total_ms": 202.5009
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 56.0026,
+          "projection_ms": 45.7903,
+          "total_ms": 101.7929
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 64.2221,
+          "projection_ms": 49.1324,
+          "total_ms": 113.3545
+        }
+      ]
+    },
+    {
+      "seconds": 1.5754,
+      "accepted": 120,
+      "events_sec": 76.17,
+      "errors": 0,
+      "timeouts": 0,
+      "correct": true,
+      "actual": {
+        "nodes": 40,
+        "edges": 120,
+        "alerts": 21
+      },
+      "peak_mib": 57.5,
+      "percentiles": {
+        "ingest_ms": [
+          68.719,
+          184.084,
+          184.084
+        ],
+        "projection_ms": [
+          45.442,
+          56.482,
+          56.482
+        ],
+        "total_ms": [
+          114.365,
+          236.7,
+          236.7
+        ]
+      },
+      "batches": [
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 68.8681,
+          "projection_ms": 41.9099,
+          "total_ms": 110.778
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 77.5047,
+          "projection_ms": 46.5294,
+          "total_ms": 124.0341
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 87.002,
+          "projection_ms": 38.3648,
+          "total_ms": 125.3668
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 184.0844,
+          "projection_ms": 52.6152,
+          "total_ms": 236.6996
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 69.1008,
+          "projection_ms": 45.2643,
+          "total_ms": 114.3651
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 68.7193,
+          "projection_ms": 48.577,
+          "total_ms": 117.2963
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 60.9678,
+          "projection_ms": 45.7389,
+          "total_ms": 106.7067
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 61.5855,
+          "projection_ms": 44.546,
+          "total_ms": 106.1315
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 57.1046,
+          "projection_ms": 45.9004,
+          "total_ms": 103.005
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 165.1236,
+          "projection_ms": 43.3139,
+          "total_ms": 208.4375
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 59.7141,
+          "projection_ms": 45.4424,
+          "total_ms": 105.1565
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 59.8495,
+          "projection_ms": 56.4824,
+          "total_ms": 116.3319
+        }
+      ]
+    },
+    {
+      "seconds": 1.8817,
+      "accepted": 120,
+      "events_sec": 63.77,
+      "errors": 0,
+      "timeouts": 0,
+      "correct": true,
+      "actual": {
+        "nodes": 40,
+        "edges": 120,
+        "alerts": 21
+      },
+      "peak_mib": 57.5,
+      "percentiles": {
+        "ingest_ms": [
+          69.609,
+          217.039,
+          217.039
+        ],
+        "projection_ms": [
+          44.376,
+          88.808,
+          88.808
+        ],
+        "total_ms": [
+          118.126,
+          305.848,
+          305.848
+        ]
+      },
+      "batches": [
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 54.0513,
+          "projection_ms": 30.9805,
+          "total_ms": 85.0318
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 65.8061,
+          "projection_ms": 31.9064,
+          "total_ms": 97.7125
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 170.5438,
+          "projection_ms": 29.5029,
+          "total_ms": 200.0467
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 158.3519,
+          "projection_ms": 36.6199,
+          "total_ms": 194.9718
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 73.6921,
+          "projection_ms": 62.1521,
+          "total_ms": 135.8442
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 161.9049,
+          "projection_ms": 44.3755,
+          "total_ms": 206.2804
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 154.8634,
+          "projection_ms": 44.2586,
+          "total_ms": 199.122
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 60.5509,
+          "projection_ms": 48.8884,
+          "total_ms": 109.4393
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 62.3197,
+          "projection_ms": 51.5103,
+          "total_ms": 113.83
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 63.4069,
+          "projection_ms": 50.9218,
+          "total_ms": 114.3287
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 69.6088,
+          "projection_ms": 48.5176,
+          "total_ms": 118.1264
+        },
+        {
+          "count": 10,
+          "status": "ok",
+          "ingest_ms": 217.039,
+          "projection_ms": 88.8085,
+          "total_ms": 305.8475
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 import os
 import re
 from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
+from time import perf_counter
 
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from atlas.contract import digest
 from atlas.graph import project
 
 
@@ -56,6 +57,9 @@ def db(t):
         yield c
 
 
+timing = ContextVar("timing", default=None)
+
+
 def accept(c, e):
     t = e.tenant
     c.execute("select pg_advisory_xact_lock(hashtext(%s))", (t,))
@@ -96,20 +100,33 @@ def accept(c, e):
         (t, *key, e.revision, Jsonb(body)),
     )
     c.execute("insert into outbox values(%s,%s,%s)", (t, seq, e.event))
+    start = perf_counter()
     project(c, e, old and old["body"], seq)
     from atlas.policy import update
 
     update(c, e, old and old["body"])
+    if (stats := timing.get()) is not None:
+        stats[0] += perf_counter() - start
     return "accepted"
 
 
 def verify(c):
-    rebuilt = c.execute(
-        "select distinct on(id,src) body from events order by id,src,rev desc"
-    ).fetchall()
-    return digest(rebuilt) == digest(
-        c.execute("select body from resources order by id,src").fetchall()
-    )
+    import hashlib
+    import json
+
+    def stream(query, name):
+        h = hashlib.sha256()
+        with c.cursor(name=name) as cursor:
+            cursor.itersize = 500
+            cursor.execute(query)
+            for row in cursor:
+                h.update(json.dumps(row, sort_keys=True).encode() + b"\n")
+        return h.digest()
+
+    return stream(
+        "select distinct on(id,src) body from events order by id,src,rev desc",
+        "rebuilt",
+    ) == stream("select body from resources order by id,src", "current_view")
 
 
 if __name__ == "__main__":
