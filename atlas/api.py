@@ -1,8 +1,16 @@
-import secrets, os, json, threading
-from fastapi import FastAPI, Request, HTTPException, Depends
+import json
+import os
+import secrets
+import threading
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
+from fastapi.staticfiles import StaticFiles
+
 from atlas.contract import generate, parse
-from atlas.db import db, accept
+from atlas.db import accept, db
+from atlas.telemetry import divergence, observe, rate, traced
 
 app = FastAPI(title="Atlas")
 secret = os.getenv("ATLAS_KEY") or secrets.token_hex(32)
@@ -28,6 +36,7 @@ def auth(request: Request):
 slots = threading.BoundedSemaphore(2)
 
 
+@traced("ingest")
 def ingest(t, items):
     with db(t) as c:
         c.execute("insert into batches(tenant) values(%s)", (t,))
@@ -37,6 +46,9 @@ def ingest(t, items):
             status = "invalid" if not e else "denied" if t != e.tenant else accept(c, e)
             if status in ("invalid", "conflict"):
                 c.execute("insert into quarantine values(%s,%s)", (t, status))
+            if e and e.tenant == t:
+                observe(e)
+            rate.record(int(status in ("invalid", "conflict")))
             receipts.append(status)
         return receipts
 
@@ -127,11 +139,12 @@ def projections(user=Depends(auth)):
     from atlas.projection import lag
 
     with db(user[0]) as c:
-        return {
-            name: dict(pending=n, stale=n > 0)
-            for name in ("kafka", "clickhouse")
-            for n in [lag(c, name)]
-        }
+        result = {}
+        for name in ("kafka", "clickhouse"):
+            n = lag(c, name)
+            divergence.record(n, {"projection": name})
+            result[name] = {"pending": n, "stale": n > 0}
+        return result
 
 
 @app.post("/v1/plans/{key}/{action}")
@@ -157,3 +170,25 @@ def evidence(user=Depends(auth)):
     from atlas.worker import bundle
 
     return bundle(user[0])
+
+
+@app.get("/v1/session")
+def session(user=Depends(auth)):
+    return dict(tenant=user[0], role=user[1])
+
+
+@app.post("/v1/findings/{fp}/ack")
+def ack(fp: str, user=Depends(auth)):
+    if user[1] != "operator":
+        raise HTTPException(403)
+    with db(user[0]) as c:
+        if not c.execute(
+            "update findings set acknowledged=true where fingerprint=%s and status='open' returning id",
+            (fp,),
+        ).fetchone():
+            raise HTTPException(404)
+    return {"acknowledged": True}
+
+
+if Path("dist/index.html").exists():
+    app.mount("/", StaticFiles(directory="dist", html=True))

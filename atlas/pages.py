@@ -1,6 +1,7 @@
-from atlas.contract import generate
-from pathlib import Path
 import json
+from pathlib import Path
+
+from atlas.contract import generate
 
 for t in ("north", "south"):
     root = Path("fixtures") / t

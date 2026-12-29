@@ -1,7 +1,9 @@
 import uuid
+
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
-from atlas.contract import parse, digest
+
+from atlas.contract import digest, parse
 from atlas.db import accept
 
 

@@ -1,5 +1,6 @@
-from atlas.contract import generate, parse, manifest
 import json
+
+from atlas.contract import generate, manifest, parse
 
 
 def test_contract():

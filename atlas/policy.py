@@ -1,7 +1,11 @@
+import json
+import subprocess
 from functools import lru_cache
-import subprocess, json
+
 from psycopg.types.json import Jsonb
+
 from atlas.contract import digest
+from atlas.telemetry import traced
 
 
 @lru_cache(maxsize=256)
@@ -27,6 +31,7 @@ def failed(payload):
     )
 
 
+@traced("policy")
 def evaluate(c, t, id, only=None):
     row = c.execute("select body from live where id=%s", (id,)).fetchone()
     if not row:
@@ -59,7 +64,7 @@ def evaluate(c, t, id, only=None):
         status = (
             "unknown"
             if k != "owner"
-            and (actual is None or (k == "retention" and type(actual) != int))
+            and (actual is None or (k == "retention" and type(actual) is not int))
             else "open"
             if k in errors or (k in plan and actual != plan[k])
             else "resolved"

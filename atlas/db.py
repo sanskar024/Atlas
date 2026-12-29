@@ -1,9 +1,14 @@
-import os, re
-from pathlib import Path
+import os
+import re
 from contextlib import contextmanager
+from pathlib import Path
+
 import psycopg
-from psycopg.types.json import Jsonb
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+
+from atlas.contract import digest
+from atlas.graph import project
 
 
 def schema():
@@ -49,12 +54,6 @@ def db(t):
         c.execute(f"set local role atlas_client; set local search_path={schema()}")
         c.execute("select set_config('atlas.tenant',%s,true)", (t,))
         yield c
-
-
-from atlas.contract import digest
-
-
-from atlas.graph import project
 
 
 def accept(c, e):

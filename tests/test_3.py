@@ -1,6 +1,7 @@
-from atlas.db import db, verify
-from atlas.contract import generate
 from test_2 import client, headers, post
+
+from atlas.contract import generate
+from atlas.db import db, verify
 
 
 def test_history():

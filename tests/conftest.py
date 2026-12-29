@@ -1,5 +1,8 @@
-import os, uuid, pytest
-from atlas.db import migrate, connect, schema
+import uuid
+
+import pytest
+
+from atlas.db import connect, migrate, schema
 
 
 @pytest.fixture(autouse=True)

@@ -2,7 +2,14 @@
 name="atlas-lab"
 version="0.1.0"
 requires-python=">=3.11,<3.13"
-dependencies=["fastapi","uvicorn","psycopg[binary]","jsonschema"]
+dependencies=[
+    "fastapi",
+    "uvicorn",
+    "psycopg[binary]",
+    "jsonschema",
+    "opentelemetry-sdk>=1.46.2",
+    "httpx>=0.29.0",
+]
 
 [project.optional-dependencies]
 stream = [
@@ -16,3 +23,6 @@ workflows = [
 dev=["pytest","httpx","ruff"]
 [tool.pytest.ini_options]
 pythonpath=["."]
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
+

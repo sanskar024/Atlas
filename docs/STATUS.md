@@ -39,3 +39,6 @@ sandbox.py and sql/006.sql. Missing step then uv run pytest passed for stale upd
 
 ## 8 · Resume sandbox work and export scoped evidence
 atlas/worker.py, temporal.py and api.py. Missing worker reproduced. uv run --extra workflows pytest passed for restart, secret omission, citation fallback and Temporal sandbox preparation. Live Temporal server untested. Postgres holds the approval so signals cannot grant it. Next 9.
+
+## 9 · Ship the role-aware inventory console
+console.tsx, sql/007.sql, telemetry.py and console.spec.ts. Reproduced missing ack route. uv run ruff check atlas tests, uv run --extra workflows pytest, npm run build and uv run python -m atlas.browser passed with Chrome. Verified cross-tenant denial, review handoff, rollback and 390px width. In-memory telemetry stays local. Console loads up to 1000 resources. Next 10.

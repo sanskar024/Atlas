@@ -1,4 +1,5 @@
-from test_2 import post, client, headers
+from test_2 import client, headers, post
+
 from atlas.contract import generate
 
 

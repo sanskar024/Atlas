@@ -1,10 +1,11 @@
-from atlas.sandbox import step
-from atlas.db import db
-from test_5 import change
-from test_2 import post
-from atlas.contract import generate
 import pytest
 from fastapi import HTTPException
+from test_2 import post
+from test_5 import change
+
+from atlas.contract import generate
+from atlas.db import db
+from atlas.sandbox import step
 
 
 def run(action, p=None):

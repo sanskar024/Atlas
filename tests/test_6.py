@@ -1,10 +1,12 @@
-from atlas.projection import replay, lag
-from atlas.policy import evaluate
-from atlas.db import db
+import random
+
 from test_2 import post
 from test_5 import change
+
 from atlas.contract import generate
-import random
+from atlas.db import db
+from atlas.policy import evaluate
+from atlas.projection import lag, replay
 
 
 def test_parity():

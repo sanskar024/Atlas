@@ -1,9 +1,11 @@
-from atlas.worker import tick, bundle, summary
-from atlas.contract import generate
+import json
+
 from test_2 import post
 from test_5 import change
 from test_7 import approved
-import json
+
+from atlas.contract import generate
+from atlas.worker import bundle, summary, tick
 
 
 def test_restart():

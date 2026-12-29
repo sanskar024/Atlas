@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from atlas.api import app, token
 from atlas.contract import generate
 

@@ -1,7 +1,8 @@
 import sys
-from atlas.db import db
-from atlas.sandbox import step, require
+
 from atlas.contract import digest
+from atlas.db import db
+from atlas.sandbox import require, step
 
 
 def tick(t, key, requested="next"):
@@ -40,7 +41,7 @@ def summary(data, ids, graph=False):
         }
 
     if graph:
-        from langgraph.graph import StateGraph, START, END
+        from langgraph.graph import END, START, StateGraph
 
         g = StateGraph(dict)
         g.add_node("cite", render)
