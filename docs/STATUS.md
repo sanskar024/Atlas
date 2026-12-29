@@ -36,3 +36,6 @@ policy.py, projection.py and sql/005.sql. Fixed passing SQL row instead of body.
 
 ## 7 · Bind reviews to expiring sandbox changes
 sandbox.py and sql/006.sql. Missing step then uv run pytest passed for stale updates, separate transactions across apply and verify, failed verification and rollback. Only encryption is allowlisted. A rollback-only savepoint exercises real ingestion without changing the source. Next: 8.
+
+## 8 · Resume sandbox work and export scoped evidence
+atlas/worker.py, temporal.py and api.py. Missing worker reproduced. uv run --extra workflows pytest passed for restart, secret omission, citation fallback and Temporal sandbox preparation. Live Temporal server untested. Postgres holds the approval so signals cannot grant it. Next 9.

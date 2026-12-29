@@ -150,3 +150,10 @@ def plans(user=Depends(auth)):
         return [
             preview(p) for p in c.execute("select * from plans order by expires desc")
         ]
+
+
+@app.get("/v1/evidence")
+def evidence(user=Depends(auth)):
+    from atlas.worker import bundle
+
+    return bundle(user[0])
